@@ -1,0 +1,58 @@
+{
+  "pages": [
+    "pages/map/index",
+    "pages/beans/index",
+    "pages/beans/detail/index",
+    "pages/roast/index",
+    "pages/brew/index",
+    "pages/brew/detail/index",
+    "pages/profile/index"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#3D1C02",
+    "navigationBarTitleText": "咖啡豆探索指南",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#FFF8F0"
+  },
+  "tabBar": {
+    "color": "#8B6049",
+    "selectedColor": "#3D1C02",
+    "backgroundColor": "#FFF8F0",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/map/index",
+        "text": "产区地图",
+        "iconPath": "images/icons/map.png",
+        "selectedIconPath": "images/icons/map-active.png"
+      },
+      {
+        "pagePath": "pages/beans/index",
+        "text": "豆子百科",
+        "iconPath": "images/icons/bean.png",
+        "selectedIconPath": "images/icons/bean-active.png"
+      },
+      {
+        "pagePath": "pages/roast/index",
+        "text": "烘焙指南",
+        "iconPath": "images/icons/roast.png",
+        "selectedIconPath": "images/icons/roast-active.png"
+      },
+      {
+        "pagePath": "pages/brew/index",
+        "text": "冲煮方法",
+        "iconPath": "images/icons/brew.png",
+        "selectedIconPath": "images/icons/brew-active.png"
+      },
+      {
+        "pagePath": "pages/profile/index",
+        "text": "我的",
+        "iconPath": "images/icons/profile.png",
+        "selectedIconPath": "images/icons/profile-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

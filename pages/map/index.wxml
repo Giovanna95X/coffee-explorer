@@ -1,0 +1,138 @@
+<view class="container">
+
+  <!-- 地图区域 -->
+  <view class="map-wrapper">
+    <view class="map-title-bar">
+      <text class="map-title">☕ 咖啡产区探索</text>
+      <view class="map-actions">
+        <view class="action-btn" bindtap="toggleContinent">
+          <text class="action-icon">🎚️</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- SVG 世界地图（简化版轮廓 + 产区标记点） -->
+    <scroll-view class="map-scroll" scroll-x="{{true}}" scroll-y="{{false}}">
+      <view class="map-canvas-wrap">
+        <canvas
+          canvas-id="worldMap"
+          class="world-map-canvas"
+          bindtap="onMapTap"
+          style="width: {{mapWidth}}px; height: {{mapHeight}}px;"
+        ></canvas>
+        <!-- 产区标记点（叠加在 canvas 上） -->
+        <view class="region-markers">
+          <block wx:for="{{regions}}" wx:key="id">
+            <view
+              class="region-marker {{selectedRegion && selectedRegion.id === item.id ? 'active' : ''}} {{continentFilter !== '全部' && item.continent !== continentFilter ? 'hidden' : ''}}"
+              style="left: {{item.map_x}}%; top: {{item.map_y}}%;"
+              data-id="{{item.id}}"
+              bindtap="onRegionTap"
+            >
+              <view class="marker-dot"></view>
+              <view class="marker-label">{{item.flag}} {{item.name_cn}}</view>
+            </view>
+          </block>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 洲际筛选 -->
+  <scroll-view class="continent-filter" scroll-x="{{true}}">
+    <view class="filter-inner">
+      <view
+        wx:for="{{continents}}"
+        wx:key="*this"
+        class="continent-tag {{continentFilter === item ? 'active' : ''}}"
+        data-continent="{{item}}"
+        bindtap="onContinentFilter"
+      >{{item}}</view>
+    </view>
+  </scroll-view>
+
+  <!-- 热门产区卡片 -->
+  <view class="section-label">
+    <text class="section-text">🌍 热门产区</text>
+    <text class="section-more">共 {{regions.length}} 个</text>
+  </view>
+  <scroll-view class="hot-regions" scroll-x="{{true}}">
+    <view class="hot-inner">
+      <view
+        wx:for="{{filteredRegions}}"
+        wx:key="id"
+        class="hot-card"
+        data-id="{{item.id}}"
+        bindtap="onRegionTap"
+      >
+        <text class="hot-flag">{{item.flag}}</text>
+        <text class="hot-name">{{item.name_cn}}</text>
+        <text class="hot-continent">{{item.continent}}</text>
+        <view class="hot-flavors">
+          <text wx:for="{{item.flavor_tags}}" wx:key="*this" wx:for-item="tag" class="hot-flavor-tag">{{tag}}</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 底部产区详情抽屉 -->
+  <view class="drawer-mask {{drawerShow ? 'show' : ''}}" bindtap="closeDrawer"></view>
+  <view class="drawer {{drawerShow ? 'show' : ''}}">
+    <view class="drawer-handle"></view>
+    <scroll-view class="drawer-content" scroll-y="{{true}}" wx:if="{{selectedRegion}}">
+
+      <!-- 产区标题 -->
+      <view class="drawer-header">
+        <text class="drawer-flag">{{selectedRegion.flag}}</text>
+        <view class="drawer-title-wrap">
+          <text class="drawer-name-cn">{{selectedRegion.name_cn}}</text>
+          <text class="drawer-name-en">{{selectedRegion.name_en}}</text>
+        </view>
+        <view class="drawer-meta">
+          <text class="meta-tag">{{selectedRegion.continent}}</text>
+          <text class="meta-alt">⛰️ {{selectedRegion.altitude_range}}</text>
+        </view>
+      </view>
+
+      <view class="drawer-desc">{{selectedRegion.description}}</view>
+
+      <!-- 代表产区 -->
+      <view class="drawer-section">
+        <text class="drawer-section-title">📍 代表产区</text>
+        <view class="tag-group">
+          <text wx:for="{{selectedRegion.sub_regions}}" wx:key="*this" class="tag dark">{{item}}</text>
+        </view>
+      </view>
+
+      <!-- 主要风味 -->
+      <view class="drawer-section">
+        <text class="drawer-section-title">🎨 主要风味</text>
+        <view class="tag-group">
+          <text wx:for="{{selectedRegion.flavor_tags}}" wx:key="*this" class="flavor-chip">{{item}}</text>
+        </view>
+      </view>
+
+      <!-- 处理法 -->
+      <view class="drawer-section">
+        <text class="drawer-section-title">⚙️ 处理法</text>
+        <view class="tag-group">
+          <text wx:for="{{selectedRegion.process_methods}}" wx:key="*this" class="tag">{{item}}</text>
+        </view>
+      </view>
+
+      <!-- 推荐冲煮 -->
+      <view class="drawer-section">
+        <text class="drawer-section-title">☕ 推荐冲煮</text>
+        <text class="drawer-brew-text">{{selectedRegion.brew_methods.join(' · ')}}</text>
+      </view>
+
+      <view class="drawer-btn-wrap">
+        <view class="drawer-btn" bindtap="goToBeansOfRegion">
+          查看该产区豆子 →
+        </view>
+      </view>
+
+    </scroll-view>
+  </view>
+
+</view>

@@ -1,0 +1,108 @@
+<view class="container" wx:if="{{brew}}">
+
+  <!-- 封面 -->
+  <view class="cover" style="background: linear-gradient(135deg, #3D1C02, #7B4A1E);">
+    <text class="cover-emoji">{{brew.emoji}}</text>
+    <view class="cover-info">
+      <text class="cover-name">{{brew.name}}</text>
+      <text class="cover-name-en">{{brew.name_en}}</text>
+      <view class="cover-meta">
+        <view class="cover-difficulty">
+          <view wx:for="{{[0,1,2,3,4]}}" wx:key="*this" wx:for-item="d" class="star {{d < brew.difficulty ? 'filled' : ''}}">★</view>
+        </view>
+        <text class="cover-time">⏱️ {{brew.time_range}}</text>
+      </view>
+    </view>
+    <view class="fav-btn" bindtap="toggleFavorite">
+      <text class="fav-icon">{{isFavorite ? '❤️' : '🤍'}}</text>
+    </view>
+  </view>
+
+  <!-- 核心参数 -->
+  <view class="section params-section">
+    <text class="section-title">📊 核心参数</text>
+    <view class="params-grid">
+      <view class="param-item">
+        <text class="param-icon">⚙️</text>
+        <text class="param-label">研磨度</text>
+        <text class="param-value">{{brew.grind_size}}</text>
+      </view>
+      <view class="param-item">
+        <text class="param-icon">🌡️</text>
+        <text class="param-label">水温</text>
+        <text class="param-value">{{brew.water_temp}}</text>
+      </view>
+      <view class="param-item">
+        <text class="param-icon">📐</text>
+        <text class="param-label">粉水比</text>
+        <text class="param-value">{{brew.ratio}}</text>
+      </view>
+      <view class="param-item full-width">
+        <text class="param-icon">💡</text>
+        <text class="param-label">用量参考</text>
+        <text class="param-value">{{brew.ratio_detail}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 研磨度可视化 -->
+  <view class="section">
+    <text class="section-title">⚙️ 研磨度参考</text>
+    <view class="grind-visual">
+      <text class="grind-end-label">粗</text>
+      <view class="grind-track">
+        <view wx:for="{{grindOptions}}" wx:key="*this" wx:for-item="opt" class="grind-node {{brew.grind_index === index ? 'active' : ''}}">
+          <view class="grind-dot"></view>
+          <text class="grind-label">{{opt}}</text>
+        </view>
+      </view>
+      <text class="grind-end-label">细</text>
+    </view>
+  </view>
+
+  <!-- 步骤详解 -->
+  <view class="section">
+    <text class="section-title">📋 冲煮步骤</text>
+    <view class="steps-list">
+      <view wx:for="{{brew.steps}}" wx:key="index" class="step-item">
+        <view class="step-num-wrap">
+          <text class="step-num">{{index + 1}}</text>
+          <view class="step-line" wx:if="{{index < brew.steps.length - 1}}"></view>
+        </view>
+        <view class="step-content">
+          <text class="step-title">{{item.title}}</text>
+          <text class="step-detail">{{item.detail}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 小贴士 -->
+  <view class="section tips-section">
+    <text class="section-title">💡 关键技巧</text>
+    <view class="tips-list">
+      <view wx:for="{{brew.tips}}" wx:key="*this" class="tip-item">
+        <text class="tip-bullet">•</text>
+        <text class="tip-text">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 所需器具 -->
+  <view class="section">
+    <text class="section-title">🛠️ 所需器具</text>
+    <view class="equipment-list">
+      <text wx:for="{{brew.equipment}}" wx:key="*this" class="equipment-chip">{{item}}</text>
+    </view>
+  </view>
+
+  <!-- 推荐豆子 -->
+  <view class="section">
+    <text class="section-title">☕ 推荐豆子</text>
+    <view class="bean-recommend-list">
+      <text wx:for="{{brew.suitable_beans}}" wx:key="*this" class="bean-chip" data-bean="{{item}}" bindtap="goToBean">{{item}}</text>
+    </view>
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>

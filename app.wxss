@@ -1,0 +1,197 @@
+/* 全局样式 */
+page {
+  background-color: #FFF8F0;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+  color: #2C1810;
+}
+
+/* 颜色变量通过 CSS 自定义属性 */
+/* 深咖啡 #3D1C02 | 中咖啡 #7B4A1E | 浅咖啡 #C8956C */
+/* 奶油白 #FFF8F0 | 焦糖黄 #F5A623 | 地图绿 #4CAF50 */
+
+.container {
+  min-height: 100vh;
+  background-color: #FFF8F0;
+}
+
+/* 通用卡片 */
+.card {
+  background: #fff;
+  border-radius: 16rpx;
+  border: 1rpx solid #C8956C;
+  overflow: hidden;
+  margin-bottom: 20rpx;
+}
+
+/* 通用标签胶囊 */
+.tag {
+  display: inline-block;
+  padding: 6rpx 18rpx;
+  border-radius: 30rpx;
+  font-size: 20rpx;
+  font-weight: 500;
+  background: #FFF8F0;
+  border: 1rpx solid #C8956C;
+  color: #7B4A1E;
+  margin: 6rpx;
+}
+
+.tag.active {
+  background: #F5A623;
+  border-color: #F5A623;
+  color: #fff;
+}
+
+.tag.dark {
+  background: #7B4A1E;
+  border-color: #7B4A1E;
+  color: #fff;
+}
+
+/* 章节标题 */
+.section-title {
+  font-size: 26rpx;
+  font-weight: bold;
+  color: #3D1C02;
+  padding: 0 30rpx 16rpx;
+  display: flex;
+  align-items: center;
+}
+
+.section-title::before {
+  content: '';
+  display: inline-block;
+  width: 6rpx;
+  height: 28rpx;
+  background: #F5A623;
+  border-radius: 3rpx;
+  margin-right: 12rpx;
+}
+
+/* 分隔线 */
+.divider {
+  height: 1rpx;
+  background: #f0e6d8;
+  margin: 20rpx 30rpx;
+}
+
+/* 评分点 */
+.rating-dots {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+}
+
+.dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  background: #C8956C;
+}
+
+.dot.filled {
+  background: #7B4A1E;
+}
+
+/* 空白占位 */
+.safe-bottom {
+  height: 30rpx;
+}
+
+/* 页面头部 */
+.page-header {
+  background: linear-gradient(135deg, #3D1C02, #7B4A1E);
+  padding: 30rpx 30rpx 40rpx;
+  color: #fff;
+}
+
+.page-header .title {
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+.page-header .subtitle {
+  font-size: 22rpx;
+  opacity: 0.8;
+  margin-top: 8rpx;
+}
+
+/* 搜索框 */
+.search-box {
+  display: flex;
+  align-items: center;
+  background: rgba(255,255,255,0.15);
+  border-radius: 40rpx;
+  padding: 14rpx 24rpx;
+  margin-top: 20rpx;
+}
+
+.search-box input {
+  flex: 1;
+  font-size: 26rpx;
+  color: #fff;
+}
+
+.search-box .placeholder {
+  color: rgba(255,255,255,0.6);
+}
+
+/* 加载状态 */
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60rpx;
+  color: #8B6049;
+  font-size: 26rpx;
+}
+
+/* 底部抽屉 */
+.drawer-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.drawer-mask.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.drawer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #FFF8F0;
+  border-radius: 24rpx 24rpx 0 0;
+  z-index: 101;
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+  max-height: 80vh;
+}
+
+.drawer.show {
+  transform: translateY(0);
+}
+
+.drawer-handle {
+  width: 60rpx;
+  height: 8rpx;
+  background: #C8956C;
+  border-radius: 4rpx;
+  margin: 20rpx auto 0;
+}
+
+.drawer-content {
+  padding: 20rpx 30rpx 40rpx;
+  max-height: calc(80vh - 50rpx);
+  overflow-y: auto;
+}

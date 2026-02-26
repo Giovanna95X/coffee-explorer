@@ -1,0 +1,62 @@
+<view class="container">
+
+  <!-- 头部 -->
+  <view class="header">
+    <text class="header-title">💧 冲煮方法</text>
+    <text class="header-sub">掌握不同的冲煮技艺</text>
+  </view>
+
+  <!-- 难度筛选 -->
+  <view class="difficulty-filter">
+    <view
+      wx:for="{{difficultyOptions}}"
+      wx:key="*this"
+      class="diff-btn {{difficultyFilter === item ? 'active' : ''}}"
+      data-val="{{item}}"
+      bindtap="onDifficultyFilter"
+    >{{item}}</view>
+  </view>
+
+  <!-- 冲煮方法列表 -->
+  <view class="brew-list">
+    <view
+      wx:for="{{filteredBrews}}"
+      wx:key="id"
+      class="brew-card"
+      data-id="{{item.id}}"
+      bindtap="goToDetail"
+    >
+      <!-- 左侧 emoji -->
+      <view class="brew-emoji-wrap">
+        <text class="brew-emoji">{{item.emoji}}</text>
+      </view>
+
+      <!-- 中间信息 -->
+      <view class="brew-info">
+        <view class="brew-name-row">
+          <text class="brew-name-cn">{{item.name}}</text>
+          <text class="brew-name-en">{{item.name_en}}</text>
+        </view>
+        <view class="brew-meta-row">
+          <view class="brew-difficulty">
+            <view wx:for="{{[0,1,2,3,4]}}" wx:key="*this" wx:for-item="d" class="star {{d < item.difficulty ? 'filled' : ''}}">★</view>
+          </view>
+          <text class="brew-time">⏱️ {{item.time_range}}</text>
+        </view>
+        <text class="brew-desc">{{item.description}}</text>
+        <view class="brew-params">
+          <text class="brew-param">🌡️ {{item.water_temp}}</text>
+          <text class="brew-param">⚙️ {{item.grind_size}}</text>
+          <text class="brew-param">📐 {{item.ratio}}</text>
+        </view>
+      </view>
+
+      <!-- 右侧箭头 -->
+      <view class="brew-arrow">
+        <text>›</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>

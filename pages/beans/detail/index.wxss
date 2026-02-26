@@ -1,0 +1,291 @@
+.container {
+  background: #FFF8F0;
+  min-height: 100vh;
+}
+
+/* 封面 */
+.cover {
+  position: relative;
+}
+
+.cover-bg {
+  padding: 40rpx 30rpx 50rpx;
+  display: flex;
+  align-items: center;
+  gap: 30rpx;
+}
+
+.cover-flag {
+  font-size: 90rpx;
+  line-height: 1;
+  filter: drop-shadow(0 4rpx 12rpx rgba(0,0,0,0.3));
+}
+
+.cover-info {
+  flex: 1;
+}
+
+.cover-name-cn {
+  display: block;
+  font-size: 42rpx;
+  font-weight: bold;
+  color: #fff;
+}
+
+.cover-name-en {
+  display: block;
+  font-size: 22rpx;
+  color: rgba(255,255,255,0.7);
+  margin-top: 6rpx;
+}
+
+.fav-btn {
+  position: absolute;
+  right: 30rpx;
+  bottom: -30rpx;
+  background: #fff;
+  border-radius: 40rpx;
+  padding: 14rpx 28rpx;
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  box-shadow: 0 4rpx 20rpx rgba(93,55,27,0.2);
+  border: 1rpx solid #e8d5c0;
+}
+
+.fav-icon {
+  font-size: 32rpx;
+}
+
+.fav-text {
+  font-size: 24rpx;
+  color: #5C3317;
+}
+
+/* 通用 section */
+.section {
+  background: #fff;
+  margin: 20rpx 20rpx 0;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  border: 1rpx solid #e8d5c0;
+}
+
+.section:first-of-type {
+  margin-top: 60rpx;
+}
+
+.section-title-bar {
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 26rpx;
+  font-weight: bold;
+  color: #3D1C02;
+}
+
+/* 产地信息 */
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16rpx;
+}
+
+.info-item {
+  background: #FFF8F0;
+  border-radius: 12rpx;
+  padding: 16rpx;
+}
+
+.info-label {
+  display: block;
+  font-size: 20rpx;
+  color: #8B6049;
+  margin-bottom: 6rpx;
+}
+
+.info-value {
+  display: block;
+  font-size: 24rpx;
+  font-weight: bold;
+  color: #3D1C02;
+}
+
+/* 描述 */
+.desc-section {
+  margin: 20rpx 20rpx 0;
+  padding: 24rpx;
+  background: rgba(93,55,27,0.05);
+  border-radius: 20rpx;
+  border-left: 6rpx solid #F5A623;
+}
+
+.desc-text {
+  font-size: 24rpx;
+  color: #5C3317;
+  line-height: 1.9;
+}
+
+/* 风味 */
+.flavor-wheel {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.flavor-center {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7B4A1E, #3D1C02);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.flavor-center-icon {
+  font-size: 36rpx;
+}
+
+.flavor-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+}
+
+.flavor-chip {
+  display: inline-block;
+  font-size: 24rpx;
+  background: rgba(245, 166, 35, 0.1);
+  color: #7B4A1E;
+  padding: 10rpx 20rpx;
+  border-radius: 30rpx;
+  border: 1rpx solid rgba(245, 166, 35, 0.4);
+}
+
+/* 烘焙滑块 */
+.slider-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 16rpx;
+}
+
+.slider-start, .slider-end {
+  font-size: 20rpx;
+  color: #8B6049;
+  white-space: nowrap;
+}
+
+.slider-track {
+  flex: 1;
+  display: flex;
+  gap: 6rpx;
+}
+
+.slider-seg {
+  flex: 1;
+  height: 16rpx;
+  border-radius: 8rpx;
+  background: #e8d5c0;
+}
+
+.slider-seg.active {
+  background: linear-gradient(90deg, #F5A623, #7B4A1E);
+}
+
+.slider-hint {
+  font-size: 22rpx;
+  color: #8B6049;
+}
+
+/* 研磨度 */
+.grind-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 16rpx;
+}
+
+.grind-label-left, .grind-label-right {
+  font-size: 20rpx;
+  color: #8B6049;
+  white-space: nowrap;
+}
+
+.grind-track {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+}
+
+.grind-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6rpx;
+}
+
+.grind-dot {
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: 50%;
+  background: #e8d5c0;
+  border: 2rpx solid #C8956C;
+}
+
+.grind-node.active .grind-dot {
+  background: #F5A623;
+  border-color: #F5A623;
+  box-shadow: 0 0 10rpx rgba(245, 166, 35, 0.5);
+  width: 26rpx;
+  height: 26rpx;
+}
+
+.grind-opt-label {
+  font-size: 16rpx;
+  color: #C4A882;
+}
+
+.grind-node.active .grind-opt-label {
+  color: #F5A623;
+  font-weight: bold;
+}
+
+.grind-hint {
+  font-size: 22rpx;
+  color: #8B6049;
+}
+
+/* 冲煮方式 */
+.brew-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.brew-tag {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  background: linear-gradient(135deg, #7B4A1E, #3D1C02);
+  border-radius: 12rpx;
+  padding: 16rpx 24rpx;
+}
+
+.brew-tag-text {
+  font-size: 26rpx;
+  color: #F5A623;
+  font-weight: bold;
+}
+
+.brew-tag-arrow {
+  font-size: 22rpx;
+  color: rgba(245, 166, 35, 0.6);
+}
+
+.safe-bottom {
+  height: 60rpx;
+}

@@ -1,0 +1,111 @@
+<view class="container">
+
+  <!-- 头部搜索区 -->
+  <view class="header">
+    <view class="header-bg">
+      <text class="header-title">☕ 豆子百科</text>
+      <text class="header-sub">探索世界各地的咖啡豆风味</text>
+    </view>
+    <view class="search-wrap">
+      <view class="search-box">
+        <text class="search-icon">🔍</text>
+        <input
+          class="search-input"
+          placeholder="搜索豆子名称或产区..."
+          placeholder-style="color: rgba(255,255,255,0.5)"
+          value="{{keyword}}"
+          bindinput="onSearch"
+        />
+        <text class="search-clear" wx:if="{{keyword}}" bindtap="clearSearch">✕</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 风味筛选 -->
+  <view class="flavor-filter-section">
+    <text class="filter-label">风味筛选</text>
+    <scroll-view class="flavor-scroll" scroll-x="{{true}}">
+      <view class="flavor-inner">
+        <view
+          wx:for="{{flavorFilters}}"
+          wx:key="key"
+          class="flavor-btn {{activeFlavorFilter === item.key ? 'active' : ''}}"
+          data-key="{{item.key}}"
+          bindtap="onFlavorFilter"
+        >{{item.label}}</view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 产区快速筛选 -->
+  <scroll-view class="region-filter" scroll-x="{{true}}">
+    <view class="region-inner">
+      <view
+        wx:for="{{regionFilters}}"
+        wx:key="id"
+        class="region-chip {{activeRegionFilter === item.id ? 'active' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="onRegionFilter"
+      >{{item.flag}} {{item.name_cn}}</view>
+    </view>
+  </scroll-view>
+
+  <!-- 结果数量 -->
+  <view class="result-count">
+    <text>共找到 {{filteredBeans.length}} 款咖啡豆</text>
+  </view>
+
+  <!-- 豆子列表 -->
+  <view class="beans-list">
+    <view
+      wx:for="{{filteredBeans}}"
+      wx:key="id"
+      class="bean-card"
+      data-id="{{item.id}}"
+      bindtap="goToDetail"
+    >
+      <!-- 左侧图标区 -->
+      <view class="bean-icon-wrap">
+        <text class="bean-flag">{{item.flag}}</text>
+        <view class="bean-roast-bar">
+          <view class="roast-track">
+            <view
+              wx:for="{{[0,1,2,3,4]}}"
+              wx:key="*this"
+              wx:for-item="dot"
+              class="roast-dot {{dot < item.roast_range.max ? 'filled' : ''}}"
+            ></view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 中间信息区 -->
+      <view class="bean-info">
+        <view class="bean-name-row">
+          <text class="bean-name-cn">{{item.name_cn}}</text>
+          <text class="bean-name-en">{{item.name_en}}</text>
+        </view>
+        <text class="bean-origin">{{item.region_cn}} · {{item.altitude}} · {{item.process}}</text>
+        <text class="bean-roast-label">🔥 {{item.roast_label}}</text>
+        <view class="bean-flavors">
+          <text wx:for="{{item.flavor_tags}}" wx:key="*this" wx:for-item="tag" class="flavor-tag">{{tag}}</text>
+        </view>
+      </view>
+
+      <!-- 右侧收藏 -->
+      <view class="bean-fav" data-id="{{item.id}}" catchtap="toggleFavorite">
+        <text class="fav-icon">{{favMap[item.id] ? '❤️' : '🤍'}}</text>
+      </view>
+    </view>
+
+    <!-- 空态 -->
+    <view class="empty" wx:if="{{filteredBeans.length === 0}}">
+      <text class="empty-icon">☕</text>
+      <text class="empty-text">没有找到相关咖啡豆</text>
+      <text class="empty-sub">试试其他搜索词或清除筛选条件</text>
+      <view class="empty-btn" bindtap="clearAllFilter">清除所有筛选</view>
+    </view>
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>

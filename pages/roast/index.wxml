@@ -1,0 +1,145 @@
+<view class="container">
+
+  <!-- 头部 -->
+  <view class="header">
+    <text class="header-title">🔥 烘焙指南</text>
+    <text class="header-sub">了解烘焙程度与风味的关系</text>
+  </view>
+
+  <!-- 烘焙光谱可视化 -->
+  <view class="spectrum-section">
+    <view class="spectrum-title">烘焙程度光谱</view>
+    <view class="spectrum-bar">
+      <view
+        wx:for="{{roastLevels}}"
+        wx:key="id"
+        class="spectrum-seg {{activeLevel === item.id ? 'active' : ''}}"
+        style="background: {{item.color}};"
+        data-id="{{item.id}}"
+        bindtap="onLevelSelect"
+      >
+        <text class="spectrum-emoji">{{item.emoji}}</text>
+      </view>
+    </view>
+    <view class="spectrum-labels">
+      <text class="spectrum-label-left">浅烘</text>
+      <text class="spectrum-label-right">深烘</text>
+    </view>
+  </view>
+
+  <!-- 烘焙程度选择标签 -->
+  <scroll-view class="level-tabs" scroll-x="{{true}}">
+    <view class="level-tabs-inner">
+      <view
+        wx:for="{{roastLevels}}"
+        wx:key="id"
+        class="level-tab {{activeLevel === item.id ? 'active' : ''}}"
+        style="{{activeLevel === item.id ? 'border-color:' + item.color + '; color:' + item.color : ''}}"
+        data-id="{{item.id}}"
+        bindtap="onLevelSelect"
+      >{{item.name}}</view>
+    </view>
+  </scroll-view>
+
+  <!-- 当前烘焙程度详情 -->
+  <view class="level-detail" wx:if="{{currentLevel}}">
+    <view class="detail-card" style="border-top: 6rpx solid {{currentLevel.color}};">
+
+      <!-- 标题 -->
+      <view class="detail-header">
+        <text class="detail-emoji">{{currentLevel.emoji}}</text>
+        <view class="detail-title-wrap">
+          <text class="detail-name">{{currentLevel.name}}</text>
+          <text class="detail-name-en">{{currentLevel.name_en}}</text>
+        </view>
+        <view class="detail-temp">
+          <text class="temp-label">温度</text>
+          <text class="temp-value">{{currentLevel.temp_range}}</text>
+        </view>
+      </view>
+
+      <!-- 豆体颜色 -->
+      <view class="bean-color-row">
+        <view class="bean-color-dot" style="background: {{currentLevel.color}};"></view>
+        <text class="bean-color-text">豆体颜色：{{currentLevel.bean_color}}</text>
+      </view>
+
+      <!-- 风味特点 -->
+      <view class="detail-section">
+        <text class="detail-section-title">风味特点</text>
+        <view class="char-grid">
+          <view wx:for="{{currentLevel.characteristics}}" wx:key="*this" class="char-item">
+            <text class="char-text">{{item}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 口感描述 -->
+      <view class="mouthfeel-row">
+        <text class="mouthfeel-label">口感：</text>
+        <text class="mouthfeel-value">{{currentLevel.mouthfeel}}</text>
+      </view>
+
+      <!-- 适合豆子 -->
+      <view class="detail-section">
+        <text class="detail-section-title">适合豆子</text>
+        <text class="suitable-beans">{{currentLevel.suitable_beans}}</text>
+      </view>
+
+      <!-- 推荐研磨度 -->
+      <view class="detail-section">
+        <text class="detail-section-title">推荐研磨度</text>
+        <text class="grind-value">⚙️ {{currentLevel.grind}}</text>
+      </view>
+
+      <!-- 推荐冲煮 -->
+      <view class="detail-section">
+        <text class="detail-section-title">推荐冲煮方式</text>
+        <view class="brew-row">
+          <text wx:for="{{currentLevel.brew_methods}}" wx:key="*this" class="brew-chip">{{item}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 对比表格 -->
+  <view class="compare-section">
+    <view class="compare-title">🔢 烘焙程度对比</view>
+    <view class="compare-table">
+      <!-- 表头 -->
+      <view class="table-row header-row">
+        <text class="cell cell-label"></text>
+        <text wx:for="{{roastLevels}}" wx:key="id" class="cell">{{item.name}}</text>
+      </view>
+      <!-- 酸度 -->
+      <view class="table-row">
+        <text class="cell cell-label">酸度</text>
+        <view wx:for="{{roastLevels}}" wx:key="id" class="cell">
+          <view class="dot-bar">
+            <view wx:for="{{[0,1,2,3,4]}}" wx:key="*this" wx:for-item="d" class="table-dot {{d < item.acidity ? 'filled' : ''}}"></view>
+          </view>
+        </view>
+      </view>
+      <!-- 甜感 -->
+      <view class="table-row">
+        <text class="cell cell-label">甜感</text>
+        <view wx:for="{{roastLevels}}" wx:key="id" class="cell">
+          <view class="dot-bar">
+            <view wx:for="{{[0,1,2,3,4]}}" wx:key="*this" wx:for-item="d" class="table-dot {{d < item.sweetness ? 'filled' : ''}}"></view>
+          </view>
+        </view>
+      </view>
+      <!-- 苦感 -->
+      <view class="table-row">
+        <text class="cell cell-label">苦感</text>
+        <view wx:for="{{roastLevels}}" wx:key="id" class="cell">
+          <view class="dot-bar">
+            <view wx:for="{{[0,1,2,3,4]}}" wx:key="*this" wx:for-item="d" class="table-dot {{d < item.bitterness ? 'filled' : ''}}"></view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="safe-bottom"></view>
+</view>
